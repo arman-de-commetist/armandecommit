@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FAMA — Безопасное пространство для девушек</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter & Playfair Display for elegant aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        fama: {
+                            50: '#f5f6f2',
+                            100: '#e5e8db',
+                            200: '#cbd2ba',
+                            300: '#abb596',
+                            500: '#76845F', // Primary Olive Green
+                            600: '#626f4e',
+                            700: '#4d573d',
+                            950: '#22271b',
+                        },
+                        sand: {
+                            50: '#fbfbf9',
+                            100: '#f5f3ee',
+                            200: '#e7e3d7',
+                        },
+                        warmRose: {
+                            50: '#fff5f5',
+                            100: '#ffebe8',
+                            300: '#f7cfcb',
+                            400: '#e2b4b4', // Soft Rose Accent
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px rgba(118, 132, 95, 0.06)',
+                        'medium': '0 12px 40px rgba(118, 132, 95, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+
+    background-color: #f1ede4;
+    color: #3e4438;
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* PHONE FRAME */
+.phone-frame {
+    width: 100%;
+    height: 100vh;
+    max-width: 412px;
+    background-color: #fcfbfa;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@media (min-width: 480px) {
+    .phone-frame {
+        height: 840px;
+        max-height: 95vh;
+        border-radius: 40px;
+        border: 12px solid #2e3524;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* SCREENS */
+.app-screen {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: inherit; /* FIX: убираем конфликт */
+}
+
+.app-screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* SCROLLBAR */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* PROGRESS */
+.step-pill.active {
+    background-color: #76845F;
+    width: 24px;
+}
+
+/* ANIMATIONS */
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 0.3; }
+}
+
+.breath-ring {
+    animation: breathe 5s infinite ease-in-out;
+}
+
+@keyframes wave-jump {
+    0%, 100% { height: 10%; }
+    50% { height: 100%; }
+}
+
+.wave-bar {
+    animation: wave-jump 1.2s infinite ease-in-out;
+}
+
+/* ================= DARK MODE FIXED ================= */
+body[data-theme="dark"] {
+    background-color: #0f0f0f;
+    color: #f5f5f5;
+}
+
+/* phone frame */
+body[data-theme="dark"] .phone-frame {
+    background-color: #121212;
+    border-color: #2a2a2a;
+}
+
+/* screens */
+body[data-theme="dark"] .app-screen {
+    background-color: inherit; /* FIX: не ломаем вложенные цвета */
+}
+
+/* fallback cards */
+body[data-theme="dark"] .bg-white {
+    background-color: #1a1a1a !important;
+}
+
+/* text system */
+body[data-theme="dark"] .text-fama-950 {
+    color: #f5f5f5 !important;
+}
+
+body[data-theme="dark"] .text-fama-700 {
+    color: #d6d6d6 !important;
+}
+
+body[data-theme="dark"] .text-fama-500 {
+    color: #b0b0b0 !important;
+}
+
+button {
+    color: #3e4438;
+}
+
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+    <!-- Smartphone Top Notch / Status Bar (Desktop Mockup) -->
+    <div class="w-full h-10 px-6 pt-3 flex justify-between items-center text-xs font-semibold z-50 bg-[#FAF9F6] text-fama-700 shrink-0 select-none">
+        <span id="statusBarClock">10:42</span>
+        <!-- Small Camera Island Mockup -->
+        <div class="w-20 h-4 bg-[#2e3524] rounded-full hidden sm:block"></div>
+        <div class="flex items-center gap-1.5">
+            <i class="fa-solid fa-signal"></i>
+            <i class="fa-solid fa-wifi"></i>
+            <i class="fa-solid fa-battery-three-quarters"></i>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 1: SPLASH SCREEN (Приветствие)         -->
+    <!-- ============================================ -->
+    <div id="screen-splash" class="app-screen active justify-between items-center p-8 bg-gradient-to-b from-[#f2efe9] to-[#FAF9F6]">
+        <div></div>
+        <div class="flex flex-col items-center text-center">
+            <!-- Icon/Logo -->
+            <div class="w-24 h-24 rounded-full bg-fama-100 flex items-center justify-center mb-6 shadow-soft">
+                <span class="font-serif text-4xl font-bold text-fama-500 tracking-wider">FAMA</span>
+            </div>
+            <h1 class="font-serif text-3xl font-bold text-fama-950 mb-3 tracking-wide">FAMA</h1>
+            <p class="text-sm text-fama-500 font-medium italic">«Безопасное пространство для девушек»</p>
+        </div>
+        <div class="w-full space-y-3.5 pb-8">
+            <button onclick="changeScreen('screen-register')" class="w-full bg-fama-500 text-white py-4 rounded-2xl font-semibold hover:bg-fama-600 transition shadow-soft">
+                Создать аккаунт
+            </button>
+            <button onclick="changeScreen('screen-login')" class="w-full border border-fama-300 text-fama-600 py-4 rounded-2xl font-semibold hover:bg-fama-50 transition">
+                У меня уже есть аккаунт
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 2: REGISTRATION                       -->
+    <!-- ============================================ -->
+    <div id="screen-register" class="app-screen p-6 justify-between">
+        <div>
+            <!-- Back arrow -->
+            <button onclick="changeScreen('screen-splash')" class="w-10 h-10 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center mb-6">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h2 class="font-serif text-2xl font-bold text-fama-950 mb-2">Создание аккаунта</h2>
+            <p class="text-xs text-fama-500 mb-6">Заполните данные для создания безопасного профиля.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-1.5">Имя</label>
+                    <input type="text" id="reg-name" value="Альбина" class="w-full px-4 py-3.5 bg-white border border-fama-100 rounded-xl focus:outline-none focus:ring-1 focus:ring-fama-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-1.5">Возраст</label>
+                    <input type="number" id="reg-age" value="22" class="w-full px-4 py-3.5 bg-white border border-fama-100 rounded-xl focus:outline-none focus:ring-1 focus:ring-fama-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-1.5">Email</label>
+                    <input type="email" id="reg-email" value="albina@mail.com" class="w-full px-4 py-3.5 bg-white border border-fama-100 rounded-xl focus:outline-none focus:ring-1 focus:ring-fama-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-1.5">Пароль</label>
+                    <input type="password" id="reg-password" value="••••••••" class="w-full px-4 py-3.5 bg-white border border-fama-100 rounded-xl focus:outline-none focus:ring-1 focus:ring-fama-500 text-sm">
+                </div>
+            </div>
+        </div>
+        
+        <div class="pt-6 pb-4">
+            <button onclick="changeScreen('screen-security')" class="w-full bg-fama-500 text-white py-4 rounded-2xl font-semibold hover:bg-fama-600 transition shadow-soft">
+                Продолжить
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 3: SECURITY CHECK (Проверка)           -->
+    <!-- ============================================ -->
+    <div id="screen-security" class="app-screen p-6 justify-between">
+        <div>
+            <button onclick="changeScreen('screen-register')" class="w-10 h-10 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center mb-6">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h2 class="font-serif text-2xl font-bold text-fama-950 mb-2">Проверка безопасности</h2>
+            <p class="text-xs text-fama-500 mb-6 leading-relaxed">FAMA — исключительно женское пространство. Пожалуйста, ответьте на простой женский вопрос, чтобы подтвердить пол.</p>
+            
+            <div class="bg-fama-50 p-4 rounded-2xl mb-6">
+                <span class="block text-sm font-semibold text-fama-950 mb-3">Что означает аббревиатура ПМС?</span>
+                
+                <div class="space-y-2.5">
+                    <label class="flex items-center gap-3 p-3 bg-white border border-fama-100 rounded-xl cursor-pointer">
+                        <input type="radio" name="security-q" value="correct" class="w-4 h-4 text-fama-500 focus:ring-fama-500">
+                        <span class="text-xs font-medium text-fama-750">Предменструальный синдром</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3 bg-white border border-fama-100 rounded-xl cursor-pointer">
+                        <input type="radio" name="security-q" value="wrong1" class="w-4 h-4 text-fama-500 focus:ring-fama-500">
+                        <span class="text-xs font-medium text-fama-750">Посттравматический синдром</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3 bg-white border border-fama-100 rounded-xl cursor-pointer">
+                        <input type="radio" name="security-q" value="wrong2" class="w-4 h-4 text-fama-500 focus:ring-fama-500">
+                        <span class="text-xs font-medium text-fama-750">Паническое расстройство</span>
+                    </label>
+                </div>
+            </div>
+            
+            <p class="text-[10px] text-fama-400 text-center leading-relaxed">Мы заботимся о конфиденциальности. Ваши ответы не сохраняются и используются только в момент входа.</p>
+        </div>
+        
+        <div class="pt-6 pb-4">
+            <button onclick="handleSecurityVerify()" class="w-full bg-fama-500 text-white py-4 rounded-2xl font-semibold hover:bg-fama-600 transition shadow-soft">
+                Подтвердить и далее
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 4: LOGIN SCREEN (Вход)                -->
+    <!-- ============================================ -->
+    <div id="screen-login" class="app-screen p-6 justify-between">
+        <div>
+            <button onclick="changeScreen('screen-splash')" class="w-10 h-10 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center mb-6">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h2 class="font-serif text-2xl font-bold text-fama-950 mb-2">С возвращением!</h2>
+            <p class="text-xs text-fama-500 mb-6">Войдите в своё уютное пространство.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-1.5">Ваш Email</label>
+                    <input type="email" id="login-email" value="albina@mail.com" class="w-full px-4 py-3.5 bg-white border border-fama-100 rounded-xl focus:outline-none focus:ring-1 focus:ring-fama-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-1.5">Пароль</label>
+                    <input type="password" id="login-password" value="••••••••" class="w-full px-4 py-3.5 bg-white border border-fama-100 rounded-xl focus:outline-none focus:ring-1 focus:ring-fama-500 text-sm">
+                </div>
+            </div>
+        </div>
+        
+        <div class="pt-6 pb-4">
+            <button onclick="handleLogin()" class="w-full bg-fama-500 text-white py-4 rounded-2xl font-semibold hover:bg-fama-600 transition shadow-soft">
+                Войти
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 5: CREATE PROFILE (Интересы / Настройка)-->
+    <!-- ============================================ -->
+    <div id="screen-onboarding" class="app-screen p-6 justify-between">
+        <div>
+            <h2 class="font-serif text-2xl font-bold text-fama-950 mb-2">Настройка профиля</h2>
+            <p class="text-xs text-fama-500 mb-6">Выберите ваши текущие интересы и цели.</p>
+            
+            <!-- Interests Grid -->
+            <div class="space-y-5">
+                <div>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-3">Направление интересов</span>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="toggleOnboardingTag(this)" class="p-3 bg-white border border-fama-100 rounded-xl text-xs font-medium text-fama-700 hover:border-fama-500 text-left transition flex items-center justify-between">
+                            <span>Самопознание</span> <i class="fa-solid fa-plus text-[10px] text-fama-300"></i>
+                        </button>
+                        <button onclick="toggleOnboardingTag(this)" class="p-3 bg-white border border-fama-100 rounded-xl text-xs font-medium text-fama-700 hover:border-fama-500 text-left transition flex items-center justify-between">
+                            <span>Психология</span> <i class="fa-solid fa-plus text-[10px] text-fama-300"></i>
+                        </button>
+                        <button onclick="toggleOnboardingTag(this)" class="p-3 bg-white border border-fama-100 rounded-xl text-xs font-medium text-fama-700 hover:border-fama-500 text-left transition flex items-center justify-between">
+                            <span>Фитнес и Йога</span> <i class="fa-solid fa-plus text-[10px] text-fama-300"></i>
+                        </button>
+                        <button onclick="toggleOnboardingTag(this)" class="p-3 bg-white border border-fama-100 rounded-xl text-xs font-medium text-fama-700 hover:border-fama-500 text-left transition flex items-center justify-between">
+                            <span>Карьера и рост</span> <i class="fa-solid fa-plus text-[10px] text-fama-300"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-fama-700 mb-3">Главная цель на сегодня</span>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-3 bg-white border border-fama-100 rounded-xl cursor-pointer">
+                            <input type="radio" name="goal-opt" value="harmony" checked class="w-4 h-4 text-fama-500">
+                            <span class="text-xs text-fama-700 font-medium">Найти внутреннюю гармонию</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 bg-white border border-fama-100 rounded-xl cursor-pointer">
+                            <input type="radio" name="goal-opt" value="support" class="w-4 h-4 text-fama-500">
+                            <span class="text-xs text-fama-700 font-medium">Найти поддержку и теплое комьюнити</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pt-6 pb-4">
+            <button onclick="finishOnboarding()" class="w-full bg-fama-500 text-white py-4 rounded-2xl font-semibold hover:bg-fama-600 transition shadow-soft">
+                Сохранить и войти
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 6: MAIN HOMEPAGE                      -->
+    <!-- ============================================ -->
+    <div id="screen-home" class="app-screen p-5 pb-24 no-scrollbar">
+        <!-- Dashboard Header -->
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-fama-500">С возвращением 🌸</p>
+                <h3 class="font-serif text-2xl font-bold text-fama-950">Привет, <span class="userName">Альбина</span></h3>
+            </div>
+            <button onclick="changeScreen('screen-profile')" class="w-11 h-11 rounded-full border-2 border-fama-100 overflow-hidden shadow-soft">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150&h=150" alt="User Profile" class="w-full h-full object-cover">
+            </button>
+        </div>
+
+        <!-- Quote of the day -->
+       <div class="bg-fama-100/50 border border-fama-200/40 rounded-2xl p-4 mb-6 relative">
+
+    <div class="absolute right-3 bottom-1 text-fama-200 opacity-20 text-5xl font-serif pointer-events-none">
+        “
+    </div>
+
+    <span class="block text-xs uppercase tracking-widest font-bold text-fama-500 mb-1">
+        Цитата дня
+    </span>
+
+    <p class="font-serif text-sm italic text-fama-950 leading-relaxed">
+        Забота о себе — это не роскошь, а необходимость.
+    </p>
+
+        </div>
+
+        <!-- Daily Mood Checker -->
+        <div class="bg-white rounded-2xl p-4 shadow-soft mb-6 border border-fama-50/60">
+            <span class="block text-xs font-semibold text-fama-700 mb-3 text-center uppercase tracking-wider">Как ваше настроение сегодня?</span>
+            <div class="flex justify-between px-2">
+                <button onclick="selectMood('😊')" class="w-10 h-10 rounded-full hover:bg-fama-50 transition flex items-center justify-center text-xl">😊</button>
+                <button onclick="selectMood('🥰')" class="w-10 h-10 rounded-full hover:bg-fama-50 transition flex items-center justify-center text-xl">🥰</button>
+                <button onclick="selectMood('😴')" class="w-10 h-10 rounded-full hover:bg-fama-50 transition flex items-center justify-center text-xl">😴</button>
+                <button onclick="selectMood('🥺')" class="w-10 h-10 rounded-full hover:bg-fama-50 transition flex items-center justify-center text-xl">🥺</button>
+                <button onclick="selectMood('😣')" class="w-10 h-10 rounded-full hover:bg-fama-50 transition flex items-center justify-center text-xl">😣</button>
+            </div>
+            <div id="moodResponse" class="text-xs text-fama-600 font-medium text-center mt-3.5 hidden">Мы с вами! Пусть этот день подарит вам гармонию. 🤍</div>
+        </div>
+
+        <!-- Main Categories Grid -->
+        <div class="mb-6">
+            <span class="block text-xs font-bold text-fama-700 uppercase tracking-widest mb-3.5">Главные разделы</span>
+            <div class="grid grid-cols-3 gap-2.5">
+                <button onclick="changeScreen('screen-psychologists')" class="p-3 bg-white hover:bg-fama-50 transition rounded-xl border border-fama-50 flex flex-col items-center text-center shadow-soft">
+                    <div class="w-10 h-10 rounded-lg bg-fama-50 text-fama-500 flex items-center justify-center mb-2 text-lg">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fama-950">Психологи</span>
+                </button>
+                
+                <button onclick="changeScreen('screen-library')" class="p-3 bg-white hover:bg-fama-50 transition rounded-xl border border-fama-50 flex flex-col items-center text-center shadow-soft">
+                    <div class="w-10 h-10 rounded-lg bg-fama-50 text-fama-500 flex items-center justify-center mb-2 text-lg">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fama-950">Библиотека</span>
+                </button>
+
+                <button onclick="changeScreen('screen-fitness')" class="p-3 bg-white hover:bg-fama-50 transition rounded-xl border border-fama-50 flex flex-col items-center text-center shadow-soft">
+                    <div class="w-10 h-10 rounded-lg bg-fama-50 text-fama-500 flex items-center justify-center mb-2 text-lg">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fama-950">Фитнес</span>
+                </button>
+
+                <button onclick="changeScreen('screen-events')" class="p-3 bg-white hover:bg-fama-50 transition rounded-xl border border-fama-50 flex flex-col items-center text-center shadow-soft">
+                    <div class="w-10 h-10 rounded-lg bg-fama-50 text-fama-500 flex items-center justify-center mb-2 text-lg">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fama-950">Афиша</span>
+                </button>
+
+                <button onclick="changeScreen('screen-chats')" class="p-3 bg-white hover:bg-fama-50 transition rounded-xl border border-fama-50 flex flex-col items-center text-center shadow-soft">
+                    <div class="w-10 h-10 rounded-lg bg-fama-50 text-fama-500 flex items-center justify-center mb-2 text-lg">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fama-950">Чаты</span>
+                </button>
+
+                <button onclick="changeScreen('screen-ai')" class="p-3 bg-white hover:bg-fama-50 transition rounded-xl border border-fama-50 flex flex-col items-center text-center shadow-soft">
+                    <div class="w-10 h-10 rounded-lg bg-fama-50 text-fama-500 flex items-center justify-center mb-2 text-lg">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-fama-950">AI Помощник</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Recommendations Block -->
+        <div>
+            <div class="flex justify-between items-center mb-3">
+                <span class="block text-xs font-bold text-fama-700 uppercase tracking-widest">Вам понравится</span>
+                <button onclick="changeScreen('screen-library')" class="text-xs font-semibold text-fama-500">Все &rarr;</button>
+            </div>
+            
+            <div class="space-y-3">
+                <div onclick="openLibraryDetail('confidence')" class="bg-white p-3 rounded-2xl border border-fama-50 shadow-soft flex items-center gap-3.5 cursor-pointer hover:bg-fama-50/50 transition">
+                    <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&q=80&w=200&h=200" alt="Card Cover" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-warmRose-400">Психология</span>
+                        <h4 class="text-xs font-bold text-fama-950 mt-0.5 leading-snug">5 привычек уверенной в себе женщины</h4>
+                        <p class="text-[11px] text-fama-500 mt-1">Читать 4 мин</p>
+                    </div>
+                </div>
+
+                <div onclick="changeScreen('screen-music')" class="bg-white p-3 rounded-2xl border border-fama-50 shadow-soft flex items-center gap-3.5 cursor-pointer hover:bg-fama-50/50 transition">
+                    <div class="w-14 h-14 rounded-xl bg-fama-100 flex items-center justify-center text-xl text-fama-500 shrink-0">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <div class="flex-1">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-fama-500">Музыка</span>
+                        <h4 class="text-xs font-bold text-fama-950 mt-0.5 leading-snug">Медитация перед сном</h4>
+                        <p class="text-[11px] text-fama-500 mt-1">Расслабление и покой</p>
+                    </div>
+                    <button class="w-8 h-8 rounded-full bg-fama-500 text-white flex items-center justify-center"><i class="fa-solid fa-play text-xs"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 7: PSYCHOLOGISTS                      -->
+    <!-- ============================================ -->
+    <div id="screen-psychologists" class="app-screen p-5 pb-24 no-scrollbar">
+        <!-- Header -->
+        <div class="flex items-center gap-3 mb-5">
+            <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-fama-950">Психологи</h3>
+        </div>
+
+        <!-- Filter Sub-Menu -->
+        <div class="flex gap-2 mb-5 overflow-x-auto no-scrollbar pb-1">
+            <button class="px-4 py-2 bg-fama-500 text-white text-xs font-semibold rounded-full shrink-0">Все</button>
+            <button class="px-4 py-2 bg-white text-fama-700 text-xs font-medium rounded-full shrink-0 border border-fama-100">Отношения</button>
+            <button class="px-4 py-2 bg-white text-fama-700 text-xs font-medium rounded-full shrink-0 border border-fama-100">Самооценка</button>
+            <button class="px-4 py-2 bg-white text-fama-700 text-xs font-medium rounded-full shrink-0 border border-fama-100">Другие</button>
+        </div>
+
+        <!-- Psychologists List -->
+        <div class="space-y-4">
+            <!-- Psych Card 1 -->
+            <div class="bg-white rounded-2xl p-4 border border-fama-50 shadow-soft">
+                <div class="flex gap-4 mb-4">
+                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200&h=200" alt="Doctor" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-sm text-fama-950">Марина Орлова</h4>
+                            <span class="text-[10px] bg-fama-100 text-fama-700 font-bold px-1.5 py-0.5 rounded-md"><i class="fa-solid fa-star text-xs"></i> 4.9</span>
+                        </div>
+                        <p class="text-xs text-fama-500 mt-1">Психолог, Гештальт-терапевт</p>
+                        <p class="text-xs font-semibold text-fama-700 mt-1.5">2500 ₸ / час</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openChatWithPsychologist('Марина Орлова')" class="py-2.5 bg-fama-50 text-fama-700 text-xs font-semibold rounded-xl hover:bg-fama-100 transition">Написать</button>
+                    <button onclick="openBookingScreen('Марина Орлова', '2500 ₸ / час')" class="py-2.5 bg-fama-500 text-white text-xs font-semibold rounded-xl hover:bg-fama-600 transition">Записаться</button>
+                </div>
+            </div>
+
+            <!-- Psych Card 2 -->
+            <div class="bg-white rounded-2xl p-4 border border-fama-50 shadow-soft">
+                <div class="flex gap-4 mb-4">
+                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de215f?auto=format&fit=crop&q=80&w=200&h=200" alt="Doctor 2" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-sm text-fama-950">Екатерина Белова</h4>
+                            <span class="text-[10px] bg-fama-100 text-fama-700 font-bold px-1.5 py-0.5 rounded-md"><i class="fa-solid fa-star text-xs"></i> 4.8</span>
+                        </div>
+                        <p class="text-xs text-fama-500 mt-1">Клинический психолог</p>
+                        <p class="text-xs font-semibold text-fama-700 mt-1.5">3000 ₸ / час</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openChatWithPsychologist('Екатерина Белова')" class="py-2.5 bg-fama-50 text-fama-700 text-xs font-semibold rounded-xl hover:bg-fama-100 transition">Написать</button>
+                    <button onclick="openBookingScreen('Екатерина Белова', '3000 ₸ / час')" class="py-2.5 bg-fama-500 text-white text-xs font-semibold rounded-xl hover:bg-fama-600 transition">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 8: LIBRARY (Книги и статьи)          -->
+    <!-- ============================================ -->
+    <div id="screen-library" class="app-screen p-5 pb-24 no-scrollbar">
+        <div class="flex items-center gap-3 mb-5">
+            <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-fama-950">Библиотека</h3>
+        </div>
+
+        <div class="mb-5 flex border-b border-fama-100 pb-1">
+            <button class="flex-1 text-center py-2 text-xs font-bold text-fama-500 border-b-2 border-fama-500">Статьи</button>
+            <button class="flex-1 text-center py-2 text-xs font-medium text-fama-400">Книги</button>
+        </div>
+
+        <!-- Articles Grid/List -->
+        <div class="space-y-4">
+            <div onclick="openLibraryDetail('confidence')" class="bg-white rounded-2xl overflow-hidden border border-fama-50 shadow-soft cursor-pointer hover:shadow-medium transition">
+                <div class="h-36 w-full relative">
+                    <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&q=80&w=400&h=200" alt="Cover" class="w-full h-full object-cover">
+                </div>
+                <div class="p-4">
+                    <span class="text-[10px] bg-warmRose-100 text-warmRose-400 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Психология</span>
+                    <h4 class="font-bold text-sm text-fama-950 mt-2">5 привычек уверенной в себе женщины</h4>
+                    <p class="text-xs text-fama-500 mt-1 leading-relaxed">Ключ к успеху и высокой самооценке начинается с повседневных осознанных ритуалов...</p>
+                </div>
+            </div>
+
+            <div onclick="openLibraryDetail('balance')" class="bg-white rounded-2xl overflow-hidden border border-fama-50 shadow-soft cursor-pointer hover:shadow-medium transition">
+                <div class="h-36 w-full relative">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=400&h=200" alt="Cover" class="w-full h-full object-cover">
+                </div>
+                <div class="p-4">
+                    <span class="text-[10px] bg-fama-100 text-fama-700 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Отношения</span>
+                    <h4 class="font-bold text-sm text-fama-950 mt-2">Баланс между работой и личной жизнью</h4>
+                    <p class="text-xs text-fama-500 mt-1 leading-relaxed">Как распределять ресурсы правильно и избегать эмоционального выгорания дома...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIBRARY DETAIL SCREEN -->
+    <div id="screen-library-detail" class="app-screen p-5 pb-8 no-scrollbar bg-white">
+        <div class="flex justify-between items-center mb-5">
+            <button onclick="changeScreen('screen-library')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="toggleFavorite(this)" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-regular fa-bookmark"></i>
+            </button>
+        </div>
+
+        <div id="article-content">
+            <!-- Dynamic Injection of reading materials -->
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 9: FITNESS (Тренировки и йога)        -->
+    <!-- ============================================ -->
+    <div id="screen-fitness" class="app-screen p-5 pb-24 no-scrollbar">
+        <div class="flex items-center gap-3 mb-5">
+            <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-fama-950">Фитнес</h3>
+        </div>
+         
+        <!-- Другие студии поблизости -->
+<div class="mt-6">
+    <div class="flex items-center justify-between mb-3">
+        <h4 class="font-serif font-semibold text-fama-900">Другие студии рядом</h4>
+        <span class="text-xs text-fama-400">3 студии</span>
+    </div>
+    
+    <!-- Студия 2 -->
+    <div class="bg-white rounded-xl p-3 border border-fama-100 mb-3">
+        <div class="flex justify-between items-start">
+            <div>
+                <div class="font-medium text-fama-900">YOGA LOFT</div>
+                <div class="text-xs text-fama-500 mt-0.5">Хатха-йога · Медитации</div>
+                <div class="text-xs text-fama-400 flex items-center gap-1 mt-1">
+                    <i class="fa-solid fa-location-dot text-[10px]"></i> ул. Советская, 25
+                </div>
+            </div>
+            <span class="text-[10px] bg-green-50 text-green-600 px-2 py-0.5 rounded-full">открыто</span>
+        </div>
+    </div>
+    
+    <!-- Студия 3 -->
+    <div class="bg-white rounded-xl p-3 border border-fama-100">
+        <div class="flex justify-between items-start">
+            <div>
+                <div class="font-medium text-fama-900">PILATES & STRETCH</div>
+                <div class="text-xs text-fama-500 mt-0.5">Пилатес · Растяжка · Реабилитация</div>
+                <div class="text-xs text-fama-400 flex items-center gap-1 mt-1">
+                    <i class="fa-solid fa-location-dot text-[10px]"></i> пр. Независимости, 42
+                </div>
+            </div>
+            <span class="text-[10px] bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full">1 место</span>
+        </div>
+    </div>
+</div>
+
+<!-- Расписание на сегодня -->
+<div class="mt-6">
+    <h4 class="font-serif font-semibold text-fama-900 mb-3">Расписание на сегодня</h4>
+    
+    <div class="space-y-2">
+        <div class="flex items-center justify-between py-2 border-b border-fama-100">
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-fama-700">09:00</span>
+                <div>
+                    <div class="text-sm font-medium text-fama-900">Утренняя йога</div>
+                    <div class="text-xs text-fama-400">FITLIFE STUDIO</div>
+                </div>
+            </div>
+            <span class="text-xs text-red-500">2 места</span>
+        </div>
+        
+        <div class="flex items-center justify-between py-2 border-b border-fama-100">
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-fama-700">11:00</span>
+                <div>
+                    <div class="text-sm font-medium text-fama-900">Пилатес (база)</div>
+                    <div class="text-xs text-fama-400">PILATES & STRETCH</div>
+                </div>
+            </div>
+            <span class="text-xs text-green-600">5 мест</span>
+        </div>
+        
+        <div class="flex items-center justify-between py-2">
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-fama-700">18:30</span>
+                <div>
+                    <div class="text-sm font-medium text-fama-900">Вечерняя растяжка</div>
+                    <div class="text-xs text-fama-400">YOGA LOFT</div>
+                </div>
+            </div>
+            <span class="text-xs text-orange-500">1 место</span>
+        </div>
+    </div>
+</div>
+
+<!-- Кнопка "Показать все студии" -->
+<button class="w-full mt-6 py-2.5 border border-fama-200 rounded-xl text-fama-700 text-sm font-medium">
+    Показать все студии
+</button>
+
+<!-- Блок SOS (как в конце макета) -->
+<div class="mt-6 mb-4">
+    <div class="bg-red-50 rounded-xl p-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="text-red-500 text-lg">🆘</span>
+            <span class="text-sm text-red-700 font-medium">SOS — экстренная помощь</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-red-400 text-xs"></i>
+    </div>
+</div>
+        <p class="text-xs text-fama-500 mb-4">Ближайшие фитнес-студии для женщин, йога, пилатес и растяжка.</p>
+
+        <!-- Studio Spotlight -->
+        <div class="bg-white rounded-2xl border border-fama-50 overflow-hidden shadow-soft mb-6">
+            <div class="h-40 relative">
+                <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&q=80&w=400&h=200" alt="Yoga Class" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 bg-[#76845F]/90 text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">FitLife Studio</span>
+            </div>
+            <div class="p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="font-bold text-sm text-fama-950">Йога, Пилатес, Растяжка</h4>
+                    <span class="text-xs font-semibold text-fama-500"><i class="fa-solid fa-location-dot"></i> ул. Ленина, 10</span>
+                </div>
+                <p class="text-xs text-fama-500 mb-4 leading-relaxed">Эксклюзивное пространство только для девушек. Сертифицированные тренера-женщины.</p>
+                <div class="flex gap-2 mb-3">
+                    <span class="text-[10px] bg-fama-50 text-fama-700 px-2 py-1 rounded-md">Йога</span>
+                    <span class="text-[10px] bg-fama-50 text-fama-700 px-2 py-1 rounded-md">Пилатес</span>
+                    <span class="text-[10px] bg-fama-50 text-fama-700 px-2 py-1 rounded-md">Женские группы</span>
+                </div>
+                <button onclick="bookFitnessClass('FitLife Studio')" class="w-full py-3 bg-fama-500 hover:bg-fama-600 transition text-white text-xs font-semibold rounded-xl">Записаться на занятие</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 10: EVENTS (Афиша)                    -->
+    <!-- ============================================ -->
+    <div id="screen-events" class="app-screen p-5 pb-24 no-scrollbar">
+        <div class="flex items-center gap-3 mb-5">
+            <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-fama-950">Афиша событий</h3>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Event Card 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-fama-50 shadow-soft">
+                <div class="h-36 w-full relative">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=400&h=200" alt="Concert" class="w-full h-full object-cover">
+                    <div class="absolute bottom-3 left-3 bg-warmRose-400 text-white text-[10px] font-bold px-2 py-1 rounded-md">25 Марта, 20:00</div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-sm text-fama-950">Концерт Zivert</h4>
+                    <p class="text-xs text-fama-500 mt-1 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> КЗ «Москва»</p>
+                    <p class="text-xs text-fama-500 mt-2 leading-relaxed">Потрясающее музыкальное шоу, наполненное лучшей женской энергетикой и любимыми треками.</p>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-xs font-bold text-fama-700">от 15 000 ₸</span>
+                        <button onclick="buyEventTicket('Концерт Zivert', '15 000 ₸')" class="px-4 py-2 bg-fama-500 hover:bg-fama-600 transition text-white text-xs font-semibold rounded-xl">Купить билет</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Card 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-fama-50 shadow-soft">
+                <div class="h-36 w-full relative">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=400&h=200" alt="Masterclass" class="w-full h-full object-cover">
+                    <div class="absolute bottom-3 left-3 bg-warmRose-400 text-white text-[10px] font-bold px-2 py-1 rounded-md">27 Марта, 18:00</div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-sm text-fama-950">Мастер-класс «Эмоциональный интеллект»</h4>
+                    <p class="text-xs text-fama-500 mt-1 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> Лекторий FAMA</p>
+                    <p class="text-xs text-fama-500 mt-2 leading-relaxed">Научитесь распознавать свои триггеры, справляться с тревогой и выстраивать личные границы.</p>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-xs font-bold text-fama-700">Бесплатно</span>
+                        <button onclick="buyEventTicket('Мастер-класс «Эмоциональный интеллект»', '0 ₸')" class="px-4 py-2 bg-fama-500 hover:bg-fama-600 transition text-white text-xs font-semibold rounded-xl">Записаться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 11: CHATS (Сообщества по интересам)     -->
+    <!-- ============================================ -->
+    <div id="screen-chats" class="app-screen pb-24 no-scrollbar">
+        <!-- Header -->
+        <div class="p-5 flex items-center gap-3 border-b border-fama-100 bg-white">
+            <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-fama-950">Женские комьюнити</h3>
+        </div>
+
+        <!-- Chat List -->
+        <div class="p-4 space-y-3">
+            <div onclick="openChatGroup('Поддержка')" class="bg-white p-3 rounded-2xl border border-fama-50 shadow-soft flex items-center gap-3.5 cursor-pointer hover:bg-fama-50/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-[#e2b4b4]/20 text-[#e2b4b4] flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold text-fama-950">Поддержка</h4>
+                    <p class="text-[10px] text-fama-500 mt-1">Тёплый чат обо всём на свете</p>
+                </div>
+                <span class="text-[9px] font-bold bg-fama-100 text-fama-700 px-2 py-0.5 rounded-full">125 уч.</span>
+            </div>
+
+            <div onclick="openChatGroup('Отношения')" class="bg-white p-3 rounded-2xl border border-fama-50 shadow-soft flex items-center gap-3.5 cursor-pointer hover:bg-fama-50/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-fama-100 text-fama-500 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold text-fama-950">Отношения</h4>
+                    <p class="text-[10px] text-fama-500 mt-1">Делимся опытом, секретами гармонии</p>
+                </div>
+                <span class="text-[9px] font-bold bg-fama-100 text-fama-700 px-2 py-0.5 rounded-full">95 уч.</span>
+            </div>
+
+            <div onclick="openChatGroup('Мотивация и саморазвитие')" class="bg-white p-3 rounded-2xl border border-fama-50 shadow-soft flex items-center gap-3.5 cursor-pointer hover:bg-fama-50/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-400 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-dots"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold text-fama-950">Мотивация и цели</h4>
+                    <p class="text-[10px] text-fama-500 mt-1">Привычки, развитие и поддержка</p>
+                </div>
+                <span class="text-[9px] font-bold bg-fama-100 text-fama-700 px-2 py-0.5 rounded-full">64 уч.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVE CHAT VIEW -->
+    <div id="screen-chat-active" class="app-screen bg-[#FAF9F6]">
+        <!-- Chat Head -->
+        <div class="p-4 border-b border-fama-100 bg-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="changeScreen('screen-chats')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div>
+                    <h4 id="activeChatTitle" class="font-bold text-sm text-fama-950">Чат</h4>
+                    <span class="text-[10px] text-fama-500 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Чат только для девушек</span>
+                </div>
+            </div>
+            <button onclick="reportModalShow()" class="text-fama-400 hover:text-red-500 transition"><i class="fa-solid fa-triangle-exclamation"></i></button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chatGroupMessages" class="flex-1 overflow-y-auto p-4 space-y-3.5 no-scrollbar">
+            <!-- Messages populated dynamically -->
+        </div>
+
+        <!-- Chat Input Bar -->
+        <div class="p-3 bg-white border-t border-fama-100 flex items-center gap-2">
+            <input type="text" id="groupChatInput" placeholder="Напишите в чат..." class="flex-1 px-4 py-2.5 bg-fama-50 border-none rounded-xl text-xs focus:outline-none">
+            <button onclick="sendGroupChatMessage()" class="w-9 h-9 rounded-xl bg-fama-500 text-white flex items-center justify-center hover:bg-fama-600 transition">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 12: AI ASSISTANT                      -->
+    <!-- ============================================ -->
+    <div id="screen-ai" class="app-screen pb-24 no-scrollbar bg-[#FAF9F6]">
+        <div class="p-4 border-b border-fama-100 bg-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div>
+                    <h4 class="font-bold text-sm text-fama-950">AI Помощница FAMA</h4>
+                    <span class="text-[10px] text-fama-500">Всегда готова поддержать 🌸</span>
+                </div>
+            </div>
+            <button onclick="clearAIChat()" class="text-xs font-semibold text-fama-500">Очистить</button>
+        </div>
+
+        <!-- Chat messages container -->
+        <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+            <div class="flex gap-2 max-w-[85%]">
+                <div class="w-8 h-8 rounded-full bg-fama-100 flex items-center justify-center shrink-0 text-fama-500 text-sm">
+                    ✨
+                </div>
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-fama-50 shadow-soft text-xs text-fama-950 leading-relaxed">
+                    Привет! Я твоя AI помощница. Я могу поддержать разговор, помочь справиться со стрессом, подобрать психолога или подсказать отличную статью. Как ты сегодня себя чувствуешь?
+                </div>
+            </div>
+        </div>
+
+        <!-- Fast suggestion chips -->
+        <div class="px-4 py-2 bg-white border-t border-fama-50 flex gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="sendQuickAISuggestion('Как справиться со стрессом?')" class="px-3.5 py-1.5 bg-fama-50 text-fama-700 rounded-full text-[10px] font-semibold shrink-0">Как справиться со стрессом?</button>
+            <button onclick="sendQuickAISuggestion('Посоветуй психолога')" class="px-3.5 py-1.5 bg-fama-50 text-fama-700 rounded-full text-[10px] font-semibold shrink-0">Посоветуй психолога</button>
+            <button onclick="sendQuickAISuggestion('Дай практику от паники')" class="px-3.5 py-1.5 bg-fama-50 text-fama-700 rounded-full text-[10px] font-semibold shrink-0">Дай практику от паники</button>
+        </div>
+
+        <!-- Chat input panel -->
+        <div class="p-3 bg-white border-t border-fama-100 flex items-center gap-2">
+            <input type="text" id="aiInput" placeholder="Расскажите, что вас беспокоит..." class="flex-1 px-4 py-2.5 bg-fama-50 border-none rounded-xl text-xs focus:outline-none">
+            <button onclick="sendAIMessage()" class="w-9 h-9 rounded-xl bg-fama-500 text-white flex items-center justify-center hover:bg-fama-600 transition">
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 13: MUSIC (Медитации и расслабление)  -->
+    <!-- ============================================ -->
+    <div id="screen-music" class="app-screen p-5 pb-24 no-scrollbar bg-fama-950 text-white">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+            <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span class="text-xs uppercase tracking-widest font-semibold text-fama-300">Аудио-Релакс</span>
+            <div></div>
+        </div>
+
+        <!-- Custom Player Layout -->
+        <div class="flex-1 flex flex-col justify-center items-center">
+            <!-- Glowing Circle with Music Waves -->
+            <div class="w-44 h-44 rounded-full bg-fama-500/20 border border-fama-500/40 flex items-center justify-center mb-8 relative">
+                <div class="absolute inset-0 rounded-full bg-fama-500/10 scale-110 breath-ring pointer-events-none"></div>
+                
+                <!-- Dynamic Sound Wave Bars -->
+                <div class="flex items-end gap-1.5 h-14">
+                    <div class="w-1 bg-fama-300 rounded-full wave-bar" style="animation-delay: 0.1s;"></div>
+                    <div class="w-1 bg-fama-300 rounded-full wave-bar" style="animation-delay: 0.3s;"></div>
+                    <div class="w-1 bg-fama-200 rounded-full wave-bar" style="animation-delay: 0.5s;"></div>
+                    <div class="w-1 bg-fama-300 rounded-full wave-bar" style="animation-delay: 0.2s;"></div>
+                    <div class="w-1 bg-fama-100 rounded-full wave-bar" style="animation-delay: 0.4s;"></div>
+                </div>
+            </div>
+
+            <!-- Titles -->
+            <div class="text-center mb-6">
+                <h4 id="music-track-title" class="font-serif text-lg font-bold">Медитация перед сном</h4>
+                <p id="music-track-subtitle" class="text-xs text-fama-300 mt-1">Расслабление и покой</p>
+            </div>
+
+            <!-- Controller Progress slider -->
+            <div class="w-full mb-6">
+                <div class="h-1 bg-white/10 rounded-full overflow-hidden mb-2 relative">
+                    <div id="player-progress-bar" class="h-full bg-fama-300 w-1/3"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-fama-300">
+                    <span id="player-time-current">01:14</span>
+                    <span id="player-time-total">04:30</span>
+                </div>
+            </div>
+
+            <!-- Main Control Buttons -->
+            <div class="flex justify-center items-center gap-6 mb-8">
+                <button class="text-fama-300"><i class="fa-solid fa-backward-step text-lg"></i></button>
+                <button onclick="toggleTrackPlayback()" class="w-14 h-14 bg-fama-500 hover:bg-fama-600 text-white rounded-full flex items-center justify-center text-lg shadow-lg">
+                    <i id="musicPlayBtn" class="fa-solid fa-pause"></i>
+                </button>
+                <button class="text-fama-300"><i class="fa-solid fa-forward-step text-lg"></i></button>
+            </div>
+        </div>
+
+        <!-- Other Mood-Based Tracks -->
+        <div>
+            <span class="block text-xs uppercase tracking-widest text-fama-300 font-bold mb-3">Другие сессии</span>
+            <div class="space-y-2">
+                <div onclick="selectAudioTrack('Звуки дождя', 'Шум природы', '05:00')" class="p-3 bg-white/5 rounded-xl flex justify-between items-center cursor-pointer hover:bg-white/10 transition">
+                    <div>
+                        <span class="text-xs font-semibold block text-white">Звуки дождя</span>
+                        <span class="text-[10px] text-fama-300">Природа</span>
+                    </div>
+                    <span class="text-[10px] text-fama-300">05:00</span>
+                </div>
+
+                <div onclick="selectAudioTrack('Концентрация ума', 'Глубокий фокус', '10:00')" class="p-3 bg-white/5 rounded-xl flex justify-between items-center cursor-pointer hover:bg-white/10 transition">
+                    <div>
+                        <span class="text-xs font-semibold block text-white">Концентрация ума</span>
+                        <span class="text-[10px] text-fama-300">Фокус</span>
+                    </div>
+                    <span class="text-[10px] text-fama-300">10:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 14: SOS EMERGENCY SECTION             -->
+    <!-- ============================================ -->
+    <div id="screen-sos" class="app-screen p-5 pb-24 no-scrollbar bg-warmRose-50 justify-between">
+        <div>
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-5">
+                <button onclick="changeScreen('screen-home')" class="w-9 h-9 rounded-full bg-white text-warmRose-400 flex items-center justify-center shadow-soft">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <h3 class="font-serif text-xl font-bold text-fama-950">Экстренная помощь</h3>
+            </div>
+
+            <!-- Big Panic Pulse Ring -->
+            <div class="bg-white rounded-2xl p-6 shadow-soft text-center mb-6">
+                <span class="block text-xs font-bold text-warmRose-400 uppercase tracking-widest mb-4">Ты не одна, мы рядом</span>
+                
+                <!-- Breathing Circle for Anti-Panic Guide -->
+                <div class="w-32 h-32 rounded-full bg-warmRose-100/50 mx-auto flex items-center justify-center mb-4 relative cursor-pointer" onclick="startBreathingExercise()">
+                    <div id="breathePulseRing" class="absolute inset-0 bg-warmRose-400/20 rounded-full scale-110 pointer-events-none"></div>
+                    <span id="breatheText" class="text-sm font-bold text-warmRose-400">Вдох</span>
+                </div>
+                <p class="text-xs text-fama-500 leading-relaxed">Потренируй дыхание, чтобы стабилизировать пульс. Нажмите на круг выше для старта дыхательного цикла.</p>
+            </div>
+
+            <!-- Hotlines list -->
+            <div class="space-y-3">
+                <span class="block text-xs font-bold text-fama-700 uppercase tracking-widest">Телефоны доверия и контакты</span>
+                
+                <a href="tel:150" class="flex justify-between items-center p-4 bg-white rounded-xl border border-warmRose-100 shadow-soft">
+                    <div>
+                        <span class="text-xs font-bold text-fama-950 block">Национальная линия доверия</span>
+                        <span class="text-[10px] text-fama-500">Помощь и психологическая поддержка</span>
+                    </div>
+                    <span class="text-sm font-bold text-warmRose-400"><i class="fa-solid fa-phone"></i> 150</span>
+                </a>
+
+                <button onclick="notifyBFF()" class="w-full flex justify-between items-center p-4 bg-white rounded-xl border border-warmRose-100 shadow-soft text-left">
+                    <div>
+                        <span class="text-xs font-bold text-fama-950 block">Доверенный контакт (Мама/Близкий)</span>
+                        <span class="text-[10px] text-fama-500">Автоматически выслать геолокацию</span>
+                    </div>
+                    <span class="text-xs font-semibold text-fama-500"><i class="fa-solid fa-message"></i> Отправить SMS</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="pt-6">
+            <div class="bg-white p-4 rounded-2xl text-center border border-fama-100">
+                <p class="text-xs text-fama-500">Мы обеспечиваем круглосуточную поддержку. Наша команда модераторов всегда защищает вашу конфиденциальность.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 15: USER PROFILE & SETTINGS           -->
+    <!-- ============================================ -->
+    <div id="screen-profile" class="app-screen p-5 pb-24 no-scrollbar">
+        <h3 class="font-serif text-xl font-bold text-fama-950 mb-5">Мой аккаунт</h3>
+
+        <!-- User Information Banner -->
+        <div class="bg-white rounded-2xl p-5 border border-fama-50 shadow-soft flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-full overflow-hidden border border-fama-100">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150&h=150" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <h4 class="font-serif text-lg font-bold text-fama-950 userName">Альбина</h4>
+                <p class="text-xs text-fama-500">22 года, <span id="profileUserEmail">albina@mail.com</span></p>
+                <span class="inline-block mt-2 px-3 py-0.5 bg-fama-100 text-fama-700 text-[9px] font-bold rounded-full uppercase tracking-wider">Verified Woman</span>
+            </div>
+        </div>
+
+        <!-- Options Block -->
+        <div class="space-y-3.5 mb-6">
+            <span class="block text-xs font-bold text-fama-700 uppercase tracking-widest">Настройки и безопасность</span>
+            
+            <div onclick="changeScreen('screen-library')" class="bg-white p-4 rounded-xl border border-fama-50 shadow-soft flex justify-between items-center cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bookmark text-fama-500 text-sm"></i>
+                    <span class="text-xs font-semibold text-fama-950">Избранное</span>
+                </div>
+                <i class="fa-solid fa-chevron-right text-fama-300 text-xs"></i>
+            </div>
+
+            <div onclick="toggleAppTheme()" class="bg-white p-4 rounded-xl border border-fama-50 shadow-soft flex justify-between items-center cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-circle-half-stroke text-fama-500 text-sm"></i>
+                    <span class="text-xs font-semibold text-fama-950">Темная тема</span>
+                </div>
+                <div id="themeToggleIndicator" class="w-8 h-4 rounded-full bg-fama-100 flex items-center p-0.5 justify-start transition">
+                    <div class="w-3.5 h-3.5 rounded-full bg-white shadow-soft"></div>
+                </div>
+            </div>
+
+            <div onclick="togglePushNotifications()" class="bg-white p-4 rounded-xl border border-fama-50 shadow-soft flex justify-between items-center cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bell text-fama-500 text-sm"></i>
+                    <span class="text-xs font-semibold text-fama-950">Push-уведомления</span>
+                </div>
+                <div id="notifyToggleIndicator" class="w-8 h-4 rounded-full bg-fama-500 flex items-center p-0.5 justify-end transition">
+                    <div class="w-3.5 h-3.5 rounded-full bg-white shadow-soft"></div>
+                </div>
+            </div>
+
+            <div onclick="logout()" class="bg-white p-4 rounded-xl border border-fama-50 shadow-soft flex justify-between items-center cursor-pointer hover:bg-red-50/50 transition">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-right-from-bracket text-red-500 text-sm"></i>
+                    <span class="text-xs font-semibold text-red-600">Выйти из аккаунта</span>
+                </div>
+                <i class="fa-solid fa-chevron-right text-fama-300 text-xs"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- COMPONENT: BOOKING APPOINTMENT DIALOG        -->
+    <!-- ============================================ -->
+    <div id="screen-booking" class="app-screen p-5 pb-8 no-scrollbar bg-white">
+        <div class="flex items-center gap-3 mb-5">
+            <button onclick="changeScreen('screen-psychologists')" class="w-9 h-9 rounded-full bg-fama-50 text-fama-700 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 class="font-serif text-xl font-bold text-fama-950">Запись к психологу</h3>
+        </div>
+
+        <div class="bg-fama-50 p-4 rounded-2xl mb-6">
+            <h4 id="bookingDoctorName" class="font-bold text-sm text-fama-950">Марина Орлова</h4>
+            <p id="bookingPrice" class="text-xs text-fama-600 font-semibold mt-1">2500 ₸ / час</p>
+        </div>
+
+        <!-- Interactive Calendar Select -->
+        <span class="block text-xs font-bold text-fama-700 uppercase tracking-widest mb-3">Выберите дату записи</span>
+        <div class="grid grid-cols-4 gap-2 mb-6">
+            <button onclick="selectBookingDate(this, '18 Мая')" class="p-3 bg-fama-50 rounded-xl text-center cursor-pointer hover:bg-fama-100 transition border border-transparent hover:border-fama-300">
+                <span class="block text-xs font-semibold text-fama-950">Пн</span>
+                <span class="text-sm font-bold text-fama-700">18 Мая</span>
+            </button>
+            <button onclick="selectBookingDate(this, '19 Мая')" class="p-3 bg-fama-50 rounded-xl text-center cursor-pointer hover:bg-fama-100 transition border border-transparent hover:border-fama-300">
+                <span class="block text-xs font-semibold text-fama-950">Вт</span>
+                <span class="text-sm font-bold text-fama-700">19 Мая</span>
+            </button>
+            <button onclick="selectBookingDate(this, '20 Мая')" class="p-3 bg-fama-50 rounded-xl text-center cursor-pointer hover:bg-fama-100 transition border border-transparent hover:border-fama-300">
+                <span class="block text-xs font-semibold text-fama-950">Ср</span>
+                <span class="text-sm font-bold text-fama-700">20 Мая</span>
+            </button>
+            <button onclick="selectBookingDate(this, '21 Мая')" class="p-3 bg-fama-50 rounded-xl text-center cursor-pointer hover:bg-fama-100 transition border border-transparent hover:border-fama-300">
+                <span class="block text-xs font-semibold text-fama-950">Чт</span>
+                <span class="text-sm font-bold text-fama-700">21 Мая</span>
+            </button>
+        </div>
+
+        <!-- Interactive Time Select -->
+        <span class="block text-xs font-bold text-fama-700 uppercase tracking-widest mb-3">Выберите свободное время</span>
+        <div class="grid grid-cols-3 gap-2 mb-6">
+            <button onclick="selectBookingTime(this, '10:00')" class="py-2.5 bg-fama-50 rounded-lg text-xs font-semibold text-fama-950 hover:bg-fama-100 transition">10:00</button>
+            <button onclick="selectBookingTime(this, '14:00')" class="py-2.5 bg-fama-50 rounded-lg text-xs font-semibold text-fama-950 hover:bg-fama-100 transition">14:00</button>
+            <button onclick="selectBookingTime(this, '16:00')" class="py-2.5 bg-fama-50 rounded-lg text-xs font-semibold text-fama-950 hover:bg-fama-100 transition">16:00</button>
+        </div>
+
+        <button onclick="confirmAppointment()" class="w-full bg-fama-500 hover:bg-fama-600 text-white py-3.5 rounded-2xl font-semibold transition shadow-soft">Записаться на консультацию</button>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- BOTTOM TAB NAVIGATION BAR (Для главных экранов)-->
+    <!-- ============================================ -->
+    <div id="appBottomNav" class="absolute bottom-0 w-full h-20 bg-white border-t border-fama-100 hidden justify-around items-center px-4 z-40 shadow-[0_-8px_30px_rgba(118,132,95,0.04)] sm:rounded-b-[2.5rem]">
+        <!-- Home -->
+        <button onclick="changeScreen('screen-home')" class="nav-btn flex flex-col items-center justify-center text-fama-300 hover:text-fama-500 transition relative">
+            <i class="fa-solid fa-leaf text-lg"></i>
+            <span class="text-[9px] font-bold mt-1">Главная</span>
+        </button>
+
+        <!-- AI Assistant -->
+        <button onclick="changeScreen('screen-ai')" class="nav-btn flex flex-col items-center justify-center text-fama-300 hover:text-fama-500 transition relative mr-6">
+            <i class="fa-solid fa-robot text-lg"></i>
+            <span class="text-[9px] font-bold mt-1">AI Чат</span>
+        </button>
+
+        <!-- Floating SOS Trigger -->
+        <div class="absolute -top-6 left-1/2 -translate-x-1/2 z-50">
+            <button onclick="changeScreen('screen-sos')" class="w-16 h-16 rounded-full bg-warmRose-400 hover:bg-warmRose-500 transition text-white shadow-soft border-4 border-white flex items-center justify-center text-2xl">
+                🆘
+            </button>
+        </div>
+
+        <!-- Music Relax -->
+        <button onclick="changeScreen('screen-music')" class="nav-btn flex flex-col items-center justify-center text-fama-300 hover:text-fama-500 transition relative ml-6">
+            <i class="fa-solid fa-music text-lg"></i>
+            <span class="text-[9px] font-bold mt-1">Медитация</span>
+        </button>
+
+        <!-- Profile -->
+        <button onclick="changeScreen('screen-profile')" class="nav-btn flex flex-col items-center justify-center text-fama-300 hover:text-fama-500 transition relative">
+            <i class="fa-solid fa-user text-lg"></i>
+            <span class="text-[9px] font-bold mt-1">Профиль</span>
+        </button>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- NOTIFICATIONS / SYSTEM ALERTS MODALS         -->
+    <!-- ============================================ -->
+    <!-- Customized floating notification popup -->
+    <div id="systemToast" class="absolute top-14 left-1/2 -translate-x-1/2 bg-fama-950 text-white text-xs font-semibold py-3 px-5 rounded-2xl shadow-medium z-50 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%] text-center">
+        Сообщение сохранено!
+    </div>
+
+    <!-- Report popup / modal for community chat -->
+    <div id="reportModal" class="absolute inset-0 bg-fama-950/40 backdrop-blur-xs z-50 hidden flex-col justify-end">
+        <div class="bg-white rounded-t-3xl p-6 space-y-4">
+            <div class="w-12 h-1 bg-fama-100 rounded-full mx-auto"></div>
+            <h4 class="font-serif text-base font-bold text-fama-950">Пожаловаться на сообщение</h4>
+            <p class="text-xs text-fama-500">Наши модераторы проверят данную жалобу в течение 10 минут, чтобы защитить комфортную обстановку для девушек.</p>
+            <div class="space-y-2">
+                <button onclick="submitReport('Нецензурная лексика')" class="w-full text-left p-3 text-xs font-medium text-fama-700 bg-fama-50 rounded-xl hover:bg-fama-100 transition">Нецензурная лексика</button>
+                <button onclick="submitReport('Мужской аккаунт')" class="w-full text-left p-3 text-xs font-medium text-fama-700 bg-fama-50 rounded-xl hover:bg-fama-100 transition">Подозрение на мужской аккаунт</button>
+                <button onclick="submitReport('Токсичное поведение')" class="w-full text-left p-3 text-xs font-medium text-fama-700 bg-fama-50 rounded-xl hover:bg-fama-100 transition">Агрессия или токсичное поведение</button>
+            </div>
+            <button onclick="reportModalHide()" class="w-full text-center py-3 text-xs font-bold text-fama-400">Отмена</button>
+        </div>
+    </div>
+
+    <!-- IOS Home Indicator Bar -->
+    <div class="w-full h-5 flex justify-center items-center pb-2 bg-white shrink-0 select-none border-t border-fama-50/50">
+        <div class="w-32 h-1 bg-fama-200 rounded-full"></div>
+    </div>
+</div>
+
+<!-- ========================================================== -->
+<!-- JAVASCRIPT APP LOGIC                                       -->
+<!-- ========================================================== -->
+<script>
+    // Setup and state vars
+    let activeDate = '';
+    let activeTime = '';
+    let activeDoctor = '';
+    let activePrice = '';
+    let selectedGroupChat = '';
+
+    // Active screen routing engine
+    function changeScreen(screenId) {
+        // Hide all screens
+        document.querySelectorAll('.app-screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+
+        // Show specified screen
+        const targetScreen = document.getElementById(screenId);
+        if (targetScreen) {
+            targetScreen.classList.add('active');
+        }
+
+        // Toggle global Navigation Tab visibility
+        const tabsScreenList = ['screen-home', 'screen-chats', 'screen-psychologists', 'screen-library', 'screen-fitness', 'screen-events', 'screen-ai', 'screen-music', 'screen-sos', 'screen-profile'];
+        const navBar = document.getElementById('appBottomNav');
+        
+        if (tabsScreenList.includes(screenId)) {
+            navBar.classList.remove('hidden');
+            navBar.classList.add('flex');
+            updateActiveTabColor(screenId);
+        } else {
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+        }
+
+        // Auto Scroll Chat to bottom if transition to messaging
+        if (screenId === 'screen-chat-active') {
+            const container = document.getElementById('chatGroupMessages');
+            setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
+        }
+    }
+
+    // Update colors for bottom tab icons based on route
+    function updateActiveTabColor(screenId) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('text-fama-500');
+            btn.classList.add('text-fama-300');
+        });
+
+        if (screenId === 'screen-home') {
+            document.querySelector('.nav-btn:nth-child(1)').classList.add('text-fama-500');
+        } else if (screenId === 'screen-ai') {
+            document.querySelector('.nav-btn:nth-child(2)').classList.add('text-fama-500');
+        } else if (screenId === 'screen-music') {
+            document.querySelector('.nav-btn:nth-child(4)').classList.add('text-fama-500');
+        } else if (screenId === 'screen-profile') {
+            document.querySelector('.nav-btn:nth-child(5)').classList.add('text-fama-500');
+        }
+    }
+
+    // Handle security system checklist check
+    function handleSecurityVerify() {
+        const correctOpt = document.querySelector('input[name="security-q"]:checked');
+        if (!correctOpt) {
+            showToast('Пожалуйста, выберите один из вариантов.');
+            return;
+        }
+
+        if (correctOpt.value === 'correct') {
+            showToast('Проверка пройдена успешно! 🌸');
+            // Extract values from form input
+            const nameInput = document.getElementById('reg-name').value || 'Альбина';
+            const emailInput = document.getElementById('reg-email').value || 'albina@mail.com';
+
+            // Apply locally to view
+            document.querySelectorAll('.userName').forEach(el => el.textContent = nameInput);
+            document.getElementById('profileUserEmail').textContent = emailInput;
+
+            setTimeout(() => {
+                changeScreen('screen-onboarding');
+            }, 800);
+        } else {
+            showToast('Ответ неверный. Нам очень важно поддерживать безопасность сообщества.');
+        }
+    }
+
+    // Complete setup profiles
+    function finishOnboarding() {
+        showToast('Профиль сохранен!');
+        setTimeout(() => {
+            changeScreen('screen-home');
+        }, 800);
+    }
+
+    // Log-in simulation
+    function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        if (email) {
+            document.getElementById('profileUserEmail').textContent = email;
+            showToast('С возвращением!');
+            setTimeout(() => {
+                changeScreen('screen-home');
+            }, 800);
+        }
+    }
+
+    // Toast message dispatcher
+    function showToast(msg) {
+        const toast = document.getElementById('systemToast');
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        toast.classList.add('opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('opacity-100');
+            toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2200);
+    }
+
+
+    // AI Responses collection logic
+    function sendAIMessage() {
+        const input = document.getElementById('aiInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        appendAIMessage('user', text);
+        input.value = '';
+
+        // Generate auto response based on keywords
+        setTimeout(() => {
+            let aiResponse = "Я вас внимательно слушаю. Помните, что вы находитесь в безопасном пространстве, и все ваши переживания важны.";
+            if (text.toLowerCase().includes('стресс') || text.toLowerCase().includes('тревога')) {
+                aiResponse = "Стресс может сильно влиять на физическое состояние. Попробуйте сделать глубокий вдох и медленный выдох на 4 секунды. Я также рекомендую послушать плейлист медитаций во вкладке «Медитация» или воспользоваться практикой SOS.";
+            } else if (text.toLowerCase().includes('психолог')) {
+                aiResponse = "У нас замечательные сертифицированные специалисты-женщины. Марина Орлова отлично работает с самооценкой и личными границами. Хотите записаться?";
+            } else if (text.toLowerCase().includes('паник') || text.toLowerCase().includes('страх')) {
+                aiResponse = "При сильной тревоге перейдите на экран SOS. Там есть дыхательный тренажер, который поможет вернуть ощущение контроля над телом.";
+            }
+
+            appendAIMessage('ai', aiResponse);
+        }, 1000);
+    }
+
+    function sendQuickAISuggestion(text) {
+        appendAIMessage('user', text);
+        setTimeout(() => {
+            let reply = "Я подобрала для вас специальные рекомендации.";
+            if (text.includes('стресс')) {
+                reply = "От стресса отлично помогает заземление: найдите взглядом 3 предмета в комнате, потрогайте их текстуру и медленно выдохните. Также рекомендую почитать статью «Баланс между работой и личной жизнью» в нашей библиотеке.";
+            } else if (text.includes('психолог')) {
+                reply = "В нашем каталоге представлены: Марина Орлова (Гештальт-терапевт, стаж 8 лет) и Екатерина Белова (Клинический психолог). Обе принимают онлайн.";
+            } else if (text.includes('паник')) {
+                reply = "Для экстренной стабилизации начните глубокий дыхательный цикл: вдох через нос (4с), задержка дыхания (4с), выдох через рот (4с). Попробуйте прямо сейчас.";
+            }
+            appendAIMessage('ai', reply);
+        }, 800);
+    }
+
+    function appendAIMessage(sender, messageText) {
+        const area = document.getElementById('ai-chat-messages');
+        const bubble = document.createElement('div');
+        
+        if (sender === 'user') {
+            bubble.className = "flex gap-2 max-w-[85%] self-end justify-end ml-auto";
+            bubble.innerHTML = `
+                <div class="bg-fama-500 text-white p-3 rounded-2xl rounded-tr-none text-xs leading-relaxed">
+                    ${messageText}
+                </div>
+            `;
+        } else {
+            bubble.className = "flex gap-2 max-w-[85%]";
+            bubble.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-fama-100 flex items-center justify-center shrink-0 text-fama-500 text-sm">✨</div>
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-fama-50 shadow-soft text-xs text-fama-950 leading-relaxed">
+                    ${messageText}
+                </div>
+            `;
+        }
+        
+        area.appendChild(bubble);
+        area.scrollTop = area.scrollHeight;
+    }
+
+    function clearAIChat() {
+        const area = document.getElementById('ai-chat-messages');
+        area.innerHTML = `
+            <div class="flex gap-2 max-w-[85%]">
+                <div class="w-8 h-8 rounded-full bg-fama-100 flex items-center justify-center shrink-0 text-fama-500 text-sm">✨</div>
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-fama-50 shadow-soft text-xs text-fama-950 leading-relaxed">
+                    Привет! Я очистила историю, мы можем начать наш диалог с нового листа. О чем бы ты хотела поговорить?
+                </div>
+            </div>
+        `;
+    }
+
+
+    // Booking appointment selections
+    function openBookingScreen(doctor, price) {
+        activeDoctor = doctor;
+        activePrice = price;
+        document.getElementById('bookingDoctorName').textContent = doctor;
+        document.getElementById('bookingPrice').textContent = price;
+        changeScreen('screen-booking');
+    }
+
+    function selectBookingDate(btn, dateString) {
+        // Clear active styles
+        btn.parentNode.querySelectorAll('button').forEach(b => {
+            b.classList.remove('bg-fama-500', 'text-white');
+            b.classList.add('bg-fama-50');
+        });
+        // Set new active style
+        btn.classList.add('bg-fama-500', 'text-white');
+        btn.classList.remove('bg-fama-50');
+        activeDate = dateString;
+    }
+
+    function selectBookingTime(btn, timeString) {
+        btn.parentNode.querySelectorAll('button').forEach(b => {
+            b.classList.remove('bg-fama-500', 'text-white');
+            b.classList.add('bg-fama-50');
+        });
+        btn.classList.add('bg-fama-500', 'text-white');
+        btn.classList.remove('bg-fama-50');
+        activeTime = timeString;
+    }
+
+    function confirmAppointment() {
+        if (!activeDate || !activeTime) {
+            showToast('Пожалуйста, выберите дату и время');
+            return;
+        }
+
+        showToast(`Вы успешно записаны на ${activeDate} в ${activeTime} к специалисту ${activeDoctor}! 🎉`);
+        setTimeout(() => {
+            changeScreen('screen-home');
+        }, 1500);
+    }
+
+    // Chat groups and messaging setup
+    const chatPresets = {
+        'Поддержка': [
+            { user: 'Алина', text: 'Девочки, привет! Как справляетесь с весенней усталостью?' },
+            { user: 'Милана', text: 'Ой, я пью витамин D и гуляю по вечерам, очень помогает заземлиться!' }
+        ],
+        'Отношения': [
+            { user: 'Сабина', text: 'Всем привет! Посоветуйте хорошую книгу про личные границы.' },
+            { user: 'Камила', text: 'Очень рекомендую «Барьеры» Генри Клауда, спасла мои отношения с мамой.' }
+        ],
+        'Мотивация и саморазвитие': [
+            { user: 'Элина', text: 'Решила сегодня начать бегать по утрам, кто со мной?' },
+            { user: 'Диана', text: 'Я бы с удовольствием! Можем списываться здесь перед выходом 🌸' }
+        ]
+    };
+
+    function openChatGroup(name) {
+        selectedGroupChat = name;
+        document.getElementById('activeChatTitle').textContent = name;
+        const chatArea = document.getElementById('chatGroupMessages');
+        chatArea.innerHTML = '';
+
+        const messages = chatPresets[name] || [];
+        messages.forEach(m => {
+            appendGroupMessage(m.user, m.text);
+        });
+
+        changeScreen('screen-chat-active');
+    }
+
+    function sendGroupChatMessage() {
+        const input = document.getElementById('groupChatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        appendGroupMessage('Вы', text);
+        input.value = '';
+
+        // Add to mock DB preset
+        if (chatPresets[selectedGroupChat]) {
+            chatPresets[selectedGroupChat].push({ user: 'Вы', text: text });
+        }
+    }
+
+    function appendGroupMessage(user, msg) {
+        const area = document.getElementById('chatGroupMessages');
+        const bubble = document.createElement('div');
+        const isSelf = user === 'Вы';
+
+        if (isSelf) {
+            bubble.className = "flex gap-2 justify-end";
+            bubble.innerHTML = `
+                <div class="bg-fama-500 text-white p-3 rounded-2xl rounded-tr-none text-xs max-w-[80%]">
+                    <span class="block text-[9px] font-bold opacity-75 mb-0.5">Вы</span>
+                    ${msg}
+                </div>
+            `;
+        } else {
+            bubble.className = "flex gap-2";
+            bubble.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-fama-100 flex items-center justify-center shrink-0 text-fama-500 text-xs font-bold uppercase">
+                    ${user.charAt(0)}
+                </div>
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-fama-50 shadow-soft text-xs text-fama-950 max-w-[80%]">
+                    <span class="block text-[9px] font-bold text-fama-500 mb-0.5">${user}</span>
+                    ${msg}
+                </div>
+            `;
+        }
+
+        area.appendChild(bubble);
+        area.scrollTop = area.scrollHeight;
+    }
+
+    // Community report interactions
+    function reportModalShow() {
+        document.getElementById('reportModal').classList.remove('hidden');
+        document.getElementById('reportModal').classList.add('flex');
+    }
+    function reportModalHide() {
+        document.getElementById('reportModal').classList.add('hidden');
+        document.getElementById('reportModal').classList.remove('flex');
+    }
+    function submitReport(category) {
+        reportModalHide();
+        showToast(`Жалоба по категории «${category}» отправлена модераторам. Спасибо за заботу о безопасности!`);
+    }
+
+
+    // Audio-meditation control panel
+    let isTrackPlaying = true;
+    function toggleTrackPlayback() {
+        const btn = document.getElementById('musicPlayBtn');
+        const progress = document.getElementById('player-progress-bar');
+        
+        if (isTrackPlaying) {
+            btn.className = "fa-solid fa-play";
+            progress.classList.add('pause');
+            isTrackPlaying = false;
+            showToast('Медитация приостановлена');
+        } else {
+            btn.className = "fa-solid fa-pause";
+            progress.classList.remove('pause');
+            isTrackPlaying = true;
+            showToast('Воспроизведение продолжено');
+        }
+    }
+
+    function selectAudioTrack(title, subtitle, duration) {
+        document.getElementById('music-track-title').textContent = title;
+        document.getElementById('music-track-subtitle').textContent = subtitle;
+        document.getElementById('player-time-total').textContent = duration;
+        document.getElementById('player-time-current').textContent = '00:00';
+        showToast(`Запущен трек: ${title}`);
+        isTrackPlaying = true;
+        document.getElementById('musicPlayBtn').className = "fa-solid fa-pause";
+    }
+
+    // SOS interactive breathing trainer
+    let breathingInterval;
+    let breathingPhase = 0; // 0: Inhale, 1: Hold, 2: Exhale
+    function startBreathingExercise() {
+        const text = document.getElementById('breatheText');
+        const ring = document.getElementById('breathePulseRing');
+
+        if (breathingInterval) {
+            clearInterval(breathingInterval);
+            breathingInterval = null;
+            text.textContent = "Начать";
+            ring.classList.remove('scale-150');
+            showToast('Упражнение завершено');
+            return;
+        }
+
+        showToast('Давайте дышать вместе...');
+        breathingPhase = 0;
+        text.textContent = "Вдох";
+        ring.classList.add('scale-150');
+
+        breathingInterval = setInterval(() => {
+            breathingPhase = (breathingPhase + 1) % 3;
+            if (breathingPhase === 0) {
+                text.textContent = "Вдох";
+                ring.classList.add('scale-150');
+            } else if (breathingPhase === 1) {
+                text.textContent = "Задержите";
+            } else {
+                text.textContent = "Выдох";
+                ring.classList.remove('scale-150');
+            }
+        }, 4000);
+    }
+
+    function notifyBFF() {
+        showToast('SMS с вашей геолокацией успешно отправлено вашим экстренным контактам. Вы в безопасности. 🤍');
+    }
+
+    // Main articles database
+    const libraryDB = {
+        'confidence': {
+            title: '5 привычек уверенной в себе женщины',
+            tag: 'Психология',
+            date: '4 мин чтения',
+            image: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&q=80&w=400&h=200',
+            body: `
+                <h4 class="font-serif text-lg font-bold text-fama-950 mb-3">Как начать любить себя прямо сегодня?</h4>
+                <p class="text-xs text-fama-700 leading-relaxed mb-4">Уверенность — это не врожденное качество, это набор ежедневных действий и бережного отношения к себе. Психологи выделяют 5 ключевых привычек, которые помогают укрепить самооценку:</p>
+                <ol class="list-decimal pl-4 text-xs text-fama-700 space-y-2.5 mb-4">
+                    <li><strong>Утреннее заземление:</strong> Уделите первые 10 минут дня себе, а не социальным сетям. Пропишите 3 благодарности сегодняшнему утру.</li>
+                    <li><strong>Личные границы:</strong> Умение говорить «нет» без чувства вины — залог психологического благополучия. Ваше время имеет значение.</li>
+                    <li><strong>Осанка и открытость:</strong> Физиология сильно влияет на психологический настрой. Держите спину ровно, это снижает выработку кортизола.</li>
+                </ol>
+                <p class="text-xs text-fama-700 leading-relaxed">Помните, уверенная женщина ценит свои недостатки так же бережно, как и достоинства.</p>
+            `
+        },
+        'balance': {
+            title: 'Баланс между работой и личной жизнью',
+            tag: 'Отношения',
+            date: '5 мин чтения',
+            image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=400&h=200',
+            body: `
+                <h4 class="font-serif text-lg font-bold text-fama-950 mb-3">Гармония в условиях мегаполиса</h4>
+                <p class="text-xs text-fama-700 leading-relaxed mb-4">Как успевать развивать карьеру и оставлять время для личной гармонии? Главное правило — жесткое разделение контекстов:</p>
+                <ul class="list-disc pl-4 text-xs text-fama-700 space-y-2.5 mb-4">
+                    <li><strong>Цифровой детокс:</strong> Отключайте рабочие уведомления после 19:00. Это время принадлежит только вам и вашей семье.</li>
+                    <li><strong>Качественный сон:</strong> Спите в проветриваемой комнате без источников света, это восстанавливает нервную систему.</li>
+                </ul>
+            `
+        }
+    };
+
+    function openLibraryDetail(id) {
+        const article = libraryDB[id];
+        if (!article) return;
+
+        const container = document.getElementById('article-content');
+        container.innerHTML = `
+            <div class="h-44 w-full rounded-2xl overflow-hidden mb-4 shadow-soft">
+                <img src="${article.image}" alt="Article Cover" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] bg-fama-100 text-fama-700 font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">${article.tag}</span>
+                <span class="text-[10px] text-fama-400 font-semibold">${article.date}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-fama-950 mb-4">${article.title}</h3>
+            <div class="prose max-w-none text-fama-800">
+                ${article.body}
+            </div>
+        `;
+
+        changeScreen('screen-library-detail');
+    }
+
+    function toggleFavorite(btn) {
+        const icon = btn.querySelector('i');
+        if (icon.classList.contains('fa-regular')) {
+            icon.className = "fa-solid fa-bookmark text-warmRose-400";
+            showToast('Статья добавлена в избранное 🌸');
+        } else {
+            icon.className = "fa-regular fa-bookmark";
+            showToast('Статья удалена из избранного');
+        }
+    }
+
+    // Toggle app theme simulator
+    let isDarkTheme = false;
+    function toggleAppTheme() {
+        const indicator = document.getElementById('themeToggleIndicator');
+        if (!isDarkTheme) {
+            indicator.classList.remove('justify-start', 'bg-fama-100');
+            indicator.classList.add('justify-end', 'bg-fama-500');
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.add('bg-slate-900', 'text-white'));
+            isDarkTheme = true;
+            showToast('Темная тема включена');
+        } else {
+            indicator.classList.remove('justify-end', 'bg-fama-500');
+            indicator.classList.add('justify-start', 'bg-fama-100');
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('bg-slate-900', 'text-white'));
+            isDarkTheme = false;
+            showToast('Светлая тема включена');
+        }
+    }
+
+    // Toggle push notifications simulation
+    let isNotifyOn = true;
+    function togglePushNotifications() {
+        const indicator = document.getElementById('notifyToggleIndicator');
+        if (isNotifyOn) {
+            indicator.classList.remove('justify-end', 'bg-fama-500');
+            indicator.classList.add('justify-start', 'bg-fama-100');
+            isNotifyOn = false;
+            showToast('Уведомления выключены');
+        } else {
+            indicator.classList.remove('justify-start', 'bg-fama-100');
+            indicator.classList.add('justify-end', 'bg-fama-500');
+            isNotifyOn = true;
+            showToast('Уведомления включены');
+        }
+    }
+
+    // Simple interactions
+    function selectMood(mood) {
+        const resp = document.getElementById('moodResponse');
+        resp.classList.remove('hidden');
+        showToast(`Вы выбрали настроение: ${mood}`);
+    }
+
+    function bookFitnessClass(studio) {
+        showToast(`Запись в ${studio} подтверждена! СМС-напоминание отправлено.`);
+    }
+
+    function buyEventTicket(event, price) {
+        showToast(`Поздравляем! Вы записаны на «${event}». Билет отправлен на вашу почту.`);
+    }
+
+    function logout() {
+        showToast('Вы вышли из системы');
+        setTimeout(() => {
+            changeScreen('screen-splash');
+        }, 800);
+    }
+
+    // Initial setups on load
+    window.onload = function() {
+        // Sync custom time widget inside simulator
+        function updateClock() {
+            const now = new Date();
+            let hh = now.getHours();
+            let mm = now.getMinutes();
+            hh = hh < 10 ? '0' + hh : hh;
+            mm = mm < 10 ? '0' + mm : mm;
+            const clockEl = document.getElementById('statusBarClock');
+            if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    }
+
+    function toggleAppTheme() {
+    const current = document.body.dataset.theme;
+
+    if (current === "dark") {
+        document.body.dataset.theme = "light";
+        localStorage.setItem("theme", "light");
+    } else {
+        document.body.dataset.theme = "dark";
+        localStorage.setItem("theme", "dark");
+    }
+}
+
+// при загрузке страницы
+    window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem("theme");
+    if (saved) {
+        document.body.dataset.theme = saved;
+    }
+});     
+</script>
+</body>
+</html>
